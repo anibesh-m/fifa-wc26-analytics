@@ -19,6 +19,11 @@ Thumbs.db
 # IDE files
 .vscode/
 .venv/
-.git*
 .idea/
+wc26
 *.iml
+
+# Project artifacts
+data/*.csv
+output/*.csv
+models/*.pkl
