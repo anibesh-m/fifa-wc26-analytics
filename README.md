@@ -1,4 +1,4 @@
-# Analytics Eng Profile — World Cup Pipeline
+# World Cup Predictor
 
 This repository contains a small end-to-end pipeline for cleaning football match data,
 engineering features, training simple models, and running tournament simulations.
