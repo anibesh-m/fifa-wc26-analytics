@@ -1,82 +1,78 @@
-<h1 align="center">👋 Hi, I'm <strong>Anibesh Meher</strong></h1>
+# Analytics Eng Profile — World Cup Pipeline
 
-<p align="center">
-  <em>BI & Analytics Engineer | Data Pipeline Builder | Cloud + Automation Focused | Data Engineering Enthusiast</em>
-</p>
+This repository contains a small end-to-end pipeline for cleaning football match data,
+engineering features, training simple models, and running tournament simulations.
 
-Welcome!  
-This repository showcases hands-on analytics engineering work focused on building reliable, automated, and cost-efficient data pipelines using modern cloud tooling — especially Google Cloud Platform.
+Files of interest
+- `data/` — raw and processed CSVs used by the pipeline
+- `utils/preprocessing_fifawc26.py` — basic cleaning + feature scaffolding
+- `features/feature_engg_fifawc26.py` — computes simple form features
+- `utils/add_ranking_fifawc26.py` — merges FIFA ranking data into matches
+- `training_model/model_v2_fifawc26.py` — trains models and saves to `models/`
+- `predict/` — group & knockout simulators and match predictor
+- `app/streamlit_wc26.py` — Streamlit app for interactive exploration
+- `runner.py` — CLI runner to orchestrate the full flow
 
-The goal is to demonstrate real-world patterns, including orchestration, SQL modeling, cloud workflows, optimization examples, and BI reporting logic.
+Quickstart
 
----
+1. (Optional) Activate the project's virtualenv if present:
 
-## 👨‍💼 About Me
-
-<a align="left">
-  <a href="https://www.linkedin.com/in/anibesh-m/"><img alt="LinkedIn" src="https://img.shields.io/badge/-💼 Anibesh M-0175B5?style=plastic&logo=LinkedIn&logoColor=white&link=https://www.linkedin.com/in/anibesh-m/"></a>
-  <a href="mailto:anibesh.meher7@gmail.com"><img alt="Gmail" src="https://img.shields.io/badge/-anibesh.meher7@gmail.com-EB4335?style=plastic&logo=Gmail&logoColor=white&link=mailto:anibesh.meher7@gmail.com"></a>
-</a>
-
-I’m a **BI & Analytics Engineer with 6+ years of experience**, having worked in both fast-paced **startups** and structured **Fortune 500 organizations**.  
-My work focuses on building scalable data ecosystems that enable leaders to make accurate, timely, and data-driven decisions.
-
-I enjoy solving analytics problems end-to-end — right from data ingestion and transformation to reporting, governance, and automation.
-
----
-
-### 🧠 What I Work On
-
-- 📊 Designing **self-serve BI platforms** and reporting frameworks  
-- 🛠 Building **ETL/ELT pipelines** with automation and monitoring  
-- 🎯 Creating scalable & maintainable **data models (star schema, ingestion layers, semantic layers)**  
-- 🤖 Automating workflows with **Python + SQL + Airflow/Cloud Composer**  
-- ☁️ Deploying reliable solutions across **GCP** (primary) and **AWS**  
-- 📈 Partnering with business stakeholders to translate requirements into scalable data products  
-
-## 🧰 Tech Stack
-
-| Category               | Tools                                    |
-| ---------------------- | ---------------------------------------- |
-| Cloud                  | Google Cloud Platform, Amazon Web Services                    |
-| Orchestration          | Apache Airflow / Cloud Composer          |
-| Processing             | Python                                   |
-| Data Warehouse & Querying        | BigQuery                                 |
-| Data Visualization     | Looker, Tableau                          |                       |
-| CI/CD & Best Practices | Testing, Linting, Governance |
-
-<p>
-  <img src="https://img.shields.io/badge/GCP-BigQuery-blue" />
-  <img src="https://img.shields.io/badge/Python-3.10-yellow" />
-  <img src="https://img.shields.io/badge/Airflow-Orchestration-green" />
-  <img src="https://img.shields.io/badge/SQL-Analytics-orange" />
-  <img src="https://img.shields.io/badge/Tableau-Dashboards-blueviolet" />
-  <img src="https://img.shields.io/badge/Looker-SemanticModeling-lightgrey" />
-</p>
-
----
-
-<a>
-<img height="150px" src="https://github-readme-stats.vercel.app/api?username=anibeshm7&show_icons=true&hide_title=true&hide_border=true&theme=dark" /><img height="150px" src="https://github-readme-stats.vercel.app/api/top-langs/?username=anibeshm7&show_icons=true&layout=compact&langs_count=6&hide_title=true&hide_border=true&theme=dark" />
-</a>
-
----
-
-<div align="center">
-
-### 📦 My Data Engineering Workflow Pipeline
-
-```mermaid
-graph LR
-    A["Raw Data Sources (Apps / APIs / DBs / Files)"] --> B["GCS Landing Zone (Raw Zone)"]
-    B --> C["Python Processing - Validation & QC"]
-    C --> D["Airflow / Composer - Scheduling & Automation"]
-    D --> E["BigQuery - Transformations & Modeling"]
-    E --> F["Semantic Layer / Data Marts (Star Schema, Metrics Layer)"]
-    F --> G["Looker / Tableau / BI Layer - Dashboards & Insights"]
+```bash
+source wc26/bin/activate
 ```
-</div>
 
----
+2. Install dependencies (if you don't have them already):
 
-<p align="center">⭐ If you like my work, consider leaving a star — it motivates me to share more! ⭐</p>
+```bash
+pip install -r requirements.txt
+```
+
+If there is no `requirements.txt`, the repo uses common packages like `pandas`,
+`scikit-learn`, `xgboost`, `joblib`, and `streamlit`.
+
+Run the pipeline
+
+- Run the full pipeline (ETL -> features -> ranking merge -> train -> simulations):
+
+```bash
+python runner.py --all
+```
+
+- Run individual steps:
+
+```bash
+python runner.py --preprocess          # clean raw data -> data/matches_cleaned.csv
+python runner.py --features            # compute features -> data/matches_features.csv
+python runner.py --add-ranking         # merge rankings -> data/matches_with_rank.csv
+python runner.py --train               # train models and save into models/
+python runner.py --simulate-groups     # simulate group stage and write output/
+python runner.py --simulate-knockout   # single-run knockout bracket
+python runner.py --monte-carlo         # run monte carlo tournament simulations
+```
+
+- Predict a single match (requires trained model and merged data):
+
+```bash
+python runner.py --predict --home "Brazil" --away "Germany"
+```
+
+- Serve the Streamlit app:
+
+```bash
+python runner.py --serve
+```
+
+Dry run
+
+Preview the commands without executing:
+
+```bash
+python runner.py --all --dry-run
+```
+
+Notes
+- `runner.py` launches existing scripts via the same Python executable to keep
+  environments isolated. Ensure you run it with the intended Python (for
+  example the `wc26` virtualenv included in the repo).
+- If any step fails due to missing packages or files, check the terminal output
+  for the failing command and install or prepare inputs as needed.
